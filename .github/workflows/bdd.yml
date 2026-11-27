@@ -29,6 +29,11 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Verificar acesso ao site
+        run: |
+          curl -s -o resposta.txt -w "HTTP %{http_code}\n" https://automationexercise.com/api/productsList
+          head -c 300 resposta.txt; echo
+
       - name: Instalar dependências
         run: npm ci
 
