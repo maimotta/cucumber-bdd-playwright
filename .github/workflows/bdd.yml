@@ -29,10 +29,17 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Verificar acesso ao site
+      # O site de prática é externo e às vezes fica instável. Se ele não responder JSON,
+      # o pipeline para aqui com uma mensagem clara, em vez de mostrar 22 falhas confusas.
+      - name: Verificar se o site de prática está no ar
         run: |
           curl -s -o resposta.txt -w "HTTP %{http_code}\n" https://automationexercise.com/api/productsList
-          head -c 300 resposta.txt; echo
+          if ! grep -q '"responseCode": 200' resposta.txt; then
+            echo "::error::O site automationexercise.com está indisponível ou bloqueando o acesso. Não é falha dos testes."
+            head -c 300 resposta.txt; echo
+            exit 1
+          fi
+          echo "Site no ar e respondendo JSON."
 
       - name: Instalar dependências
         run: npm ci
