@@ -1,0 +1,25 @@
+{
+  "name": "cucumber-bdd-playwright",
+  "version": "1.0.0",
+  "description": "Testes BDD com Cucumber (Gherkin em português) e Playwright: login, busca, carrinho, checkout e API",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:api": "cucumber-js --tags @api"
+  },
+  "keywords": [
+    "cucumber",
+    "bdd",
+    "gherkin",
+    "playwright",
+    "qa"
+  ],
+  "author": "Maiara Motta",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "@playwright/test": "^1.61.1",
+    "playwright": "^1.61.1"
+  }
+}
